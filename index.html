@@ -767,9 +767,8 @@
 
   <script>
     // Page changes are handled by the four wine-glass radio labels.
-    // JavaScript is only used for keyboard arrows and the first-page hint.
+    // JavaScript is only used for keyboard arrow navigation.
     const radios = Array.from(document.querySelectorAll('.page-radio'));
-    const hint = document.getElementById('hint');
 
     function currentPage() {
       const i = radios.findIndex(r => r.checked);
@@ -781,10 +780,6 @@
       radios[index].checked = true;
       radios[index].dispatchEvent(new Event('change', { bubbles: true }));
     }
-
-    radios.forEach(radio => radio.addEventListener('change', () => {
-      hint.style.opacity = currentPage() > 0 ? '0' : '1';
-    }));
 
     document.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight') goTo(currentPage() + 1);
